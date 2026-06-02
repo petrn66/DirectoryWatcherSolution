@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DirectoryWatcher/DirectoryWatcher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DirectoryWatcher.Tests/DirectoryWatcher.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Directory Watcher</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <main class="container">
+
+        <header>
+            <h1>📁 Directory Watcher</h1>
+            <p>Detekuje změny souborů a adresářů oproti poslednímu spuštění. Vše je uloženo lokálně bez databáze.</p>
+        </header>
+
+        <form class="card" id="scanForm">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="dirPath">Cesta k analyzovanému adresáři</label>
+                    <input type="text" id="dirPath" placeholder="Např. C:\Users\jan\projekty nebo  /home/jan/data" />
+                </div>
+                <button type="button" class="btn btn-primary" id="scanBtn">▶ Spustit analýzu</button>
+                <button type="button" class="btn btn-ghost" id="resetBtn" title="Smazat uložený snapshot">↺ Reset</button>
+            </div>
+
+            <div id="loadingRow" class="hidden loading-container">
+                <div class="spinner"></div>
+                <span>Probíhá analýza adresáře, prosím čekejte…</span>
+            </div>
+
+            <div id="errorBox" class="alert alert-error hidden">
+                <span class="alert-icon">⚠️</span>
+                <span id="errorMsg"></span>
+            </div>
+        </form>
+
+        <section id="results" class="hidden">
+            <div id="firstScanBanner" class="alert alert-info hidden">
+                <span class="alert-icon">ℹ️</span>
+                <div><strong>První analýza dokončena.</strong> Počáteční stav adresáře byl zachycen.</div>
+            </div>
+
+            <div id="noChangesBanner" class="alert alert-success hidden">
+                <span class="alert-icon">✅</span>
+                <span><strong>Žádné změny.</strong> Od posledního spuštění nebyly zjištěny žádné změny.</span>
+            </div>
+
+            <div class="scan-meta">
+                <span>📁 <span id="metaPath"></span></span>
+                <span>🕐 <span id="metaTime"></span></span>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-tile"><div class="summary-num col-green" id="sumNew">0</div><div class="summary-lbl">Nové</div></div>
+                <div class="summary-tile"><div class="summary-num col-yellow" id="sumChanged">0</div><div class="summary-lbl">Změněné</div></div>
+                <div class="summary-tile"><div class="summary-num col-red" id="sumDeleted">0</div><div class="summary-lbl">Odstraněné</div></div>
+                <div class="summary-tile"><div class="summary-num col-muted" id="sumUnchanged">0</div><div class="summary-lbl">Beze změny</div></div>
+            </div>
+
+            <div id="secNew" class="card hidden">
+                <div class="section-head" role="button" tabindex="0" aria-expanded="true" data-list-id="listNew" data-button-id="btnNew">
+                    <div class="section-title">
+                        <span>✨</span> <span id="titleNew">Nové soubory</span>
+                        <span class="count-pill pill-green" id="pillNew"></span>
+                    </div>
+                    <button type="button" class="toggle-btn" id="btnNew" aria-hidden="true" tabindex="-1">Skrýt</button>
+                </div>
+                <ul class="entry-list" id="listNew"></ul>
+            </div>
+
+            <div id="secChanged" class="card hidden">
+                <div class="section-head" role="button" tabindex="0" aria-expanded="true" data-list-id="listChanged" data-button-id="btnChanged">
+                    <div class="section-title">
+                        <span>✏️</span> <span>Změněné soubory</span>
+                        <span class="count-pill pill-yellow" id="pillChanged"></span>
+                    </div>
+                    <button type="button" class="toggle-btn" id="btnChanged" aria-hidden="true" tabindex="-1">Skrýt</button>
+                </div>
+                <ul class="entry-list" id="listChanged"></ul>
+            </div>
+
+            <div id="secDeleted" class="card hidden">
+                <div class="section-head" role="button" tabindex="0" aria-expanded="true" data-list-id="listDeleted" data-button-id="btnDeleted">
+                    <div class="section-title">
+                        <span>🗑️</span> <span>Odstraněné soubory</span>
+                        <span class="count-pill pill-red" id="pillDeleted"></span>
+                    </div>
+                    <button type="button" class="toggle-btn" id="btnDeleted" aria-hidden="true" tabindex="-1">Skrýt</button>
+                </div>
+                <ul class="entry-list" id="listDeleted"></ul>
+            </div>
+
+            <div id="secUnchanged" class="card">
+                <div class="section-head" role="button" tabindex="0" aria-expanded="false" data-list-id="listUnchanged" data-button-id="btnUnchanged">
+                    <div class="section-title">
+                        <span>✅</span> <span>Beze změny</span>
+                        <span class="count-pill pill-muted" id="pillUnchanged"></span>
+                    </div>
+                    <button type="button" class="toggle-btn" id="btnUnchanged" aria-hidden="true" tabindex="-1">Zobrazit</button>
+                </div>
+                <ul class="entry-list hidden" id="listUnchanged"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/site.js" defer></script>
+</body>
+</html>
